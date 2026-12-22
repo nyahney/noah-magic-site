@@ -1,125 +1,93 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import Image from "next/image";
 import Link from "next/link";
+import { Navigation } from "./navigation";
+import { Metrics } from "./metrics";
+import { origin } from "./origin";
+import { Availability, DirectContact } from "./site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const sans = localFont({
+  src: [
+    { path: "./fonts/manrope-regular.woff2", weight: "400" },
+    { path: "./fonts/manrope-semibold.woff2", weight: "600" },
+  ],
+  variable: "--manrope",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const serif = localFont({
+  src: [
+    { path: "./fonts/instrument-serif.woff2", style: "normal", weight: "400" },
+    { path: "./fonts/instrument-serif-italic.woff2", style: "italic", weight: "400" },
+  ],
+  variable: "--instrument",
+  adjustFontFallback: "Times New Roman",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://noahyahney.com"),
-  title: {
-    default: "Noah Yahney | Modern Magician & Mentalist",
-    template: "%s | Noah Yahney",
-  },
-  description:
-    "Noah Yahney delivers modern magic and mentalism for private events, corporate gatherings, luxury celebrations, and unforgettable experiences.",
-  openGraph: {
-    title: "Noah Yahney | Modern Magician & Mentalist",
-    description:
-      "Modern magic and mentalism for private events, corporate gatherings, luxury celebrations, and unforgettable experiences.",
-    images: ["/media/main-picture.jpg"],
-  },
+export const metadata: Metadata = { metadataBase: new URL(origin) };
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": origin + "/#noah",
+      name: "Noah Yahney",
+      jobTitle: "Magician and mentalist",
+      url: origin + "/",
+      image: origin + "/portfolio/noah.webp",
+      sameAs: ["https://www.instagram.com/magicofnoah/"],
+    },
+    {
+      "@type": "WebSite",
+      name: "Noah Yahney",
+      url: origin + "/",
+      publisher: { "@id": origin + "/#noah" },
+    },
+    {
+      "@type": "Service",
+      name: "Close-up magic and mind reading for events",
+      serviceType: "Walkaround magic and mentalism",
+      provider: { "@id": origin + "/#noah" },
+      areaServed: ["Westchester County", "Manhattan", "Long Island", "Connecticut", "New Jersey", "Pennsylvania"],
+      url: origin + "/#events",
+    },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-pt-28 antialiased`}
-    >
-      <body className="min-h-full bg-background text-foreground">
-        <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_25%_0%,rgba(202,163,84,0.17),transparent_30%),radial-gradient(circle_at_88%_10%,rgba(73,93,161,0.28),transparent_34%),radial-gradient(circle_at_45%_80%,rgba(84,48,108,0.16),transparent_32%),linear-gradient(140deg,#07080a_0%,#11100c_44%,#07111b_100%)]" />
-        <div className="cinematic-grain fixed inset-0 -z-10 opacity-35" />
-        <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07080a]/78 backdrop-blur-xl">
-          <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4">
-            <Link href="/" className="group inline-flex items-center gap-3">
-              <span className="text-sm font-semibold uppercase tracking-[0.22em] text-zinc-100 transition-colors group-hover:text-[#d9c58f] sm:text-lg sm:tracking-[0.32em]">
-                Noah Yahney
-              </span>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+        <a className="skip" href="#main">Skip to content</a>
+        <header>
+          <nav className="wrap masthead" aria-label="Main">
+            <Link className="wordmark" href="/" aria-label="Noah Yahney home">
+              <Image src="/portfolio/wordmark-gold.png" alt="Noah Yahney" width={660} height={200} unoptimized loading="eager" />
             </Link>
-            <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.13em] text-zinc-400 sm:gap-7 sm:text-xs sm:tracking-[0.2em]">
-              <Link className="transition-colors hover:text-[#d9c58f]" href="/">
-                Home
-              </Link>
-              <Link
-                className="transition-colors hover:text-[#d9c58f]"
-                href="/gallery"
-              >
-                Gallery
-              </Link>
-              <Link
-                className="border border-[#d9c58f]/45 bg-[#d9c58f]/10 px-3 py-2 text-[#d9c58f] transition hover:bg-[#d9c58f] hover:text-black sm:px-4"
-                href="/contact"
-              >
-                Contact
-              </Link>
-            </div>
+            <Navigation />
+            <Availability placement="header" />
           </nav>
         </header>
-        <main>{children}</main>
-        <footer className="border-t border-white/10 px-5 py-8 sm:px-8 sm:py-10">
-          <div className="mx-auto flex max-w-7xl flex-col gap-6 text-sm text-zinc-500 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-center gap-4">
-              <p>
-                Available for events across New York, New Jersey, Connecticut,
-                and beyond.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-4 text-xs uppercase tracking-[0.18em] sm:gap-5 sm:tracking-[0.22em]">
-              <a
-                className="inline-flex items-center gap-2 hover:text-[#d9c58f]"
-                href="https://www.instagram.com/magicofnoah/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Noah Yahney on Instagram"
-              >
-                <svg
-                  aria-hidden="true"
-                  className="size-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <rect
-                    width="17"
-                    height="17"
-                    x="3.5"
-                    y="3.5"
-                    rx="5"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                  />
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="3.5"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                  />
-                  <circle cx="17" cy="7" r="1.1" fill="currentColor" />
-                </svg>
-                @magicofnoah
-              </a>
-              <a className="hover:text-[#d9c58f]" href="mailto:noahyahney@gmail.com">
-                noahyahney@gmail.com
-              </a>
-              <a className="hover:text-[#d9c58f]" href="tel:+15167814700">
-                (516) 781-4700
-              </a>
-            </div>
+        <main id="main">{children}</main>
+        <footer>
+          <div className="wrap footer-inner">
+            <Link className="signature" href="/">
+              <Image src="/portfolio/mark-gold.png" alt="" width={52} height={60} unoptimized />
+              <span>© {new Date().getFullYear()} Noah Yahney<span className="sr-only"> home</span></span>
+            </Link>
+            <nav aria-label="Footer">
+              <Link href="/">Home</Link>
+              <Link href="/gallery">Gallery</Link>
+              <Link href="/contact">Contact</Link>
+              <Link href="/policies">Privacy &amp; Terms</Link>
+            </nav>
+            <DirectContact />
           </div>
         </footer>
+        {process.env.NEXT_PUBLIC_VERCEL_ENV === "production" && <Metrics />}
       </body>
     </html>
   );

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Noah Yahney</title>
+  <style>
+    svg { color: #9a621d }
+    .accent { color: #c0883d }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #fff1d8 }
+      .accent { color: #e9c17e }
+    }
+  </style>
+  <g fill="none" stroke="currentColor" stroke-width="2.8">
+    <path d="M10 10Q14 7.5 16 4Q18 7.5 22 10"/>
+    <path d="M12 24C2 27-2 15 8 10L16 24Q20 16 15 10"/>
+    <path class="accent" d="M23.5 10C33 15 30 26 20.5 24M20 11Q21 19 28 20"/>
+  </g>
+  <path fill="currentColor" d="M16 20Q15 28 9 31H23Q17 28 16 20"/>
+  <path class="accent" fill="currentColor" d="M24 0Q24 3 27 3Q24 3 24 6Q24 3 21 3Q24 3 24 0"/>
+</svg>

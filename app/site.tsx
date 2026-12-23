@@ -26,7 +26,7 @@ export function pageMetadata(page: "home" | "gallery" | "contact", title: string
 export function Availability({ placement }: { placement: "header" | "hero" | "closing" }) {
   return (
     <Link className="cta" href="/contact" data-booking={placement}>
-      Check Availability
+      {placement === "header" ? "Contact Us" : placement === "closing" ? "Tell Us About Your Event" : "Check Availability"}
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
         <path d="M2.5 13.5 13 3M3 3h10v10" stroke="currentColor" strokeWidth="1.4" />
       </svg>
@@ -50,7 +50,7 @@ export function Booking() {
       <Image src={photos.lights.src} alt="" fill sizes="100vw" />
       <div className="wrap reveal">
         <h2>Have a date <em>in mind?</em></h2>
-        <p>Tell me a little about your event and I’ll get back to you with availability and next steps.</p>
+        <p>Share your date and venue, and Noah will get back to you with availability and next steps.</p>
         <Availability placement="closing" />
       </div>
     </section>

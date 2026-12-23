@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { gallery, preview, reel } from "../media";
+import { gallery, photos, preview, receptionSources, reel } from "../media";
 import { isFilm, useViewer } from "../viewer";
 
 const filters = ["All", "Photos", "Videos"] as const;
@@ -29,10 +29,18 @@ export function GalleryLightbox({ compact = false }: { compact?: boolean }) {
       <div key={filter} className={compact ? "photos selections" : "photos"}>
         {items.map((item, index) => {
           const film = isFilm(item);
-          const large = !compact && index % 5 < 2;
-          // Each group of five starts with a pair and ends with a trio.
-          const full = !compact && (index % 5 === 0 || (items.length % 5 === 2 && index === items.length - 1));
-          const className = `tile${large ? " large" : ""}${full ? " full" : ""}`;
+          const position = items.slice(0, index).filter(entry => !isFilm(entry)).length;
+          const portrait = item === photos.portrait;
+          const feature = position % 3 === 0;
+          const reverse = position % 6 === 3;
+          const desktop = feature ? (reverse ? "feature reverse" : "feature") : "side";
+          const mobile = compact && position >= 4 ? "pair" : position % 4 === 0 ? "lead" : "thumb";
+          const layout = film ? "film" : portrait ? "closing" : `${desktop} ${mobile}`;
+          const className = `tile ${layout}`;
+          const smallSize = mobile === "lead" ? "90vw" : mobile === "pair" ? "45vw" : "30vw";
+          const sizes = film || portrait
+            ? "(max-width: 679px) 90vw, 45vw"
+            : `(max-width: 679px) ${smallSize}, ${feature ? "60vw" : "30vw"}`;
           return (
             <button
               className={item === reel ? className + " reel-tile" : className}
@@ -41,15 +49,18 @@ export function GalleryLightbox({ compact = false }: { compact?: boolean }) {
               aria-haspopup="dialog"
               onClick={(event) => open(event.currentTarget, index)}
             >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                style={{ objectPosition: item.focus }}
-                loading={!compact && index === 0 ? "eager" : "lazy"}
-                fetchPriority={!compact && index === 0 ? "high" : "low"}
-                sizes={`(max-width: 679px) ${full ? "90vw" : "45vw"}, (min-width: 1500px) ${large ? "660px" : "440px"}, ${large ? "45vw" : "30vw"}`}
-              />
+              <picture>
+                {item === photos.laughter && <source type="image/avif" srcSet={receptionSources} sizes={sizes} />}
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  style={{ objectPosition: item.focus }}
+                  loading={!compact && index === 0 ? "eager" : "lazy"}
+                  fetchPriority={!compact && index === 0 ? "high" : "low"}
+                  sizes={sizes}
+                />
+              </picture>
               {film ? (
                 <span className="film-label">
                   <span className="play" aria-hidden="true" />

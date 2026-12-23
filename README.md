@@ -15,12 +15,12 @@ Run `npm ci`, then `npm run dev` to open [localhost:3000](http://localhost:3000)
 
 ## Google rating
 
-The eight selected review excerpts in `app/testimonials.tsx` come from the original site and Google Business Profile review notifications. Keep excerpts verbatim. The five stars beneath each quote refer to the verified individual rating. The Google rating and count are separate and never hard-coded.
+The nine selected review excerpts in `app/testimonials.tsx` come from the original site and Google Business Profile review notifications. Keep excerpts verbatim. The five stars beneath each quote refer to the verified individual rating. The Google rating and count are separate and never hard-coded.
 
 1. In the Google Cloud project for the business, enable billing and Places API (New). Confirm the Place ID for **Noah Yahney Magic & Mentalism** using the [Place ID finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
 2. Restrict a server API key to Places API (New) and the server’s outbound IPs where fixed IPs are available. Set [quota limits and billing alerts](https://developers.google.com/maps/billing-and-pricing/manage-costs) before activation. The Place Details Enterprise tier applies. A budget alert alone does not cap charges.
 3. Configure `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` as private environment variables in Vercel. For local testing use `.env.local` and restart the server. Never prefix either variable with `NEXT_PUBLIC_`. Redeploy only when ready.
-4. Scroll to the testimonials. Verify the result against the correct Google listing, including Google Maps attribution. The site requests only `rating,userRatingCount` once when the link enters view. The fixed-location endpoint `GET /api/google-rating` returns these two fields without caching or responds with HTTP 204 if disabled or unavailable. The original Google reviews link and handpicked quotes always remain available.
+4. Scroll to the testimonials. Verify the result against the correct Google listing, including Google Maps attribution. The site requests only `rating,userRatingCount` once when the Google reviews link enters view. The fixed-location endpoint `GET /api/google-rating` returns these two fields without caching or responds with HTTP 204 if disabled or unavailable. The original Google reviews link and handpicked quotes always remain available.
 
 ## Release checks
 

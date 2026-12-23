@@ -48,6 +48,7 @@ export function useViewer(items: (Photo | Film)[]) {
   const dialog = useRef<HTMLDialogElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState<number | null>(null);
+  const [showHint, setShowHint] = useState(true);
   const [playOnOpen, setPlayOnOpen] = useState(false);
   const item: Film | Photo | null = index === null ? null : items[index];
   const multiple = items.length > 1;
@@ -63,6 +64,7 @@ export function useViewer(items: (Photo | Film)[]) {
   }
 
   function step(direction: number) {
+    setShowHint(false);
     setPlayOnOpen(false);
     setIndex((i) => i === null ? null : (i + direction + items.length) % items.length);
   }
@@ -120,6 +122,7 @@ export function useViewer(items: (Photo | Film)[]) {
       {multiple && (
         <div className="viewer-controls">
           <button onClick={() => step(-1)}><span aria-hidden="true">←</span> Previous</button>
+          {showHint && item && !isFilm(item) && <span className="swipe-hint">Swipe ↔</span>}
           <button onClick={() => step(1)}>Next <span aria-hidden="true">→</span></button>
         </div>
       )}
@@ -160,7 +163,7 @@ export function Watch() {
     <>
       <button className="watch" aria-haspopup="dialog" onClick={(event) => open(event.currentTarget)}>
         <span className="play" aria-hidden="true" />
-        Watch the Reel
+        Watch the Reel · 1:12
       </button>
       {viewer}
     </>

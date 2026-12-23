@@ -2,11 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [section, setSection] = useState("");
+  useEffect(() => {
+    const sections = pathname === "/" ? Array.from(document.querySelectorAll("main > section")) : [];
+    function update() {
+      const current = sections.findLast(el => el.getBoundingClientRect().top <= window.innerHeight * 0.35);
+      setSection(current?.id || "");
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
+
   const toggle = useRef<HTMLButtonElement>(null);
 
   return (
@@ -36,11 +52,11 @@ export function Navigation() {
         <span /><span />
       </button>
       <div id="site-links" className={open ? "links open" : "links"}>
-        <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => setOpen(false)}>Home</Link>
-        <Link href="/#about" onClick={() => setOpen(false)}>About</Link>
-        <Link href="/#events" onClick={() => setOpen(false)}>Events</Link>
-        <Link href="/gallery" aria-current={pathname === "/gallery" ? "page" : undefined} onClick={() => setOpen(false)}>Gallery</Link>
-        <Link href="/#reviews" onClick={() => setOpen(false)}>Reviews</Link>
+        <Link href="/" aria-current={pathname === "/" && !section ? "page" : undefined} onClick={() => setOpen(false)}>Home</Link>
+        <Link href="/#about" aria-current={section === "about" ? "location" : undefined} onClick={() => setOpen(false)}>About</Link>
+        <Link href="/#events" aria-current={section === "events" ? "location" : undefined} onClick={() => setOpen(false)}>Events</Link>
+        <Link href="/gallery" aria-current={pathname === "/gallery" ? "page" : section === "gallery-preview" ? "location" : undefined} onClick={() => setOpen(false)}>Gallery</Link>
+        <Link href="/#reviews" aria-current={section === "reviews" ? "location" : undefined} onClick={() => setOpen(false)}>Reviews</Link>
       </div>
     </div>
   );

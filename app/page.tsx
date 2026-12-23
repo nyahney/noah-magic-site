@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { GalleryLightbox } from "./gallery/gallery-lightbox";
 import { HeroPhotos } from "./hero-photos";
-import { MagicStyle } from "./magic-style";
 import { photos, reel } from "./media";
 import { origin } from "./origin";
 import { Availability, Booking, pageMetadata } from "./site";
@@ -16,10 +15,10 @@ export const metadata = pageMetadata(
 );
 
 const events = [
-  ["Corporate events & galas", "I stroll through the crowd at cocktail hour or go table to table between courses. Clients and colleagues get to experience the magic just inches away, often in their own hands."],
-  ["Weddings & cocktail hours", "While you’re taking photos, I’ll move between friends and family from both sides of the room. By the time you join them, they’ll have a story for you."],
-  ["Private parties & mitzvahs", "I’ll pull up a chair at an intimate birthday dinner or go table to table at a mitzvah. I love getting adults and teens in on the same illusion."],
-];
+  ["Corporate events & galas", "Noah moves between groups at cocktail hour and visits tables between courses. A little mind reading gives colleagues who’ve just met something to talk about."],
+  ["Weddings & cocktail hours", "While you’re taking photos, Noah brings friends and family from both sides together. By the time you join them, they’ll have a story for you."],
+  ["Private parties & mitzvahs", "At a birthday dinner, Noah can pull up a chair. At a mitzvah, he gets teens and adults in on the same trick, each convinced they know how it ends."],
+] as const;
 
 const questions = [
   ["How does walkaround magic work?", "I join small groups wherever they are, whether they’re standing at the bar or seated around a table. There’s no need for a stage or a break in the evening’s schedule."],
@@ -55,9 +54,6 @@ export default function Home() {
             <span>&amp; Mentalism</span>{" "}
             <em>for Premium Events</em>
           </h1>
-          <p className="intro">
-            Based in New York, I perform up close at galas, weddings and private celebrations across the East Coast.
-          </p>
           <div className="actions">
             <Availability placement="hero" />
             <Watch />
@@ -70,12 +66,10 @@ export default function Home() {
           <Image src={photos.portrait.src} alt={photos.portrait.alt} fill sizes="(min-width: 1500px) 480px, (min-width: 680px) 34vw, 90vw" />
         </div>
         <div>
-          <p className="eyebrow">About the magician</p>
-          <h2>Hi, I’m <em>Noah.</em></h2>
-          <p className="about-lead">Forget everything you think you know about magicians.</p>
-          <p>I bring a modern perspective to an age-old craft. I’ve been performing magic and mentalism professionally for more than 10 years and have collaborated with some of the best illusionists in the world.</p>
-          <p>Whether I’m performing at a black-tie corporate gala or an intimate private event, I tailor my mix of sleight of hand and mind reading to the people in front of me.</p>
-          <Link href="/contact" className="text-link">Tell me about your event ↗</Link>
+          <p className="eyebrow">Meet Noah</p>
+          <h2>Forget everything you think you know about <em>magicians &amp; mentalists.</em></h2>
+          <p>For more than a decade, Noah Yahney has performed magic and mentalism professionally and worked with some of the world’s leading illusionists.</p>
+          <p>A guest makes a choice without saying a word. When Noah reveals what they’re thinking, their friends are often the first to react. He blends mind reading with sleight of hand that happens inches away, sometimes in a guest’s own hands.</p>
         </div>
       </section>
 
@@ -91,14 +85,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="experience" className="wrap experience reveal">
-        <MagicStyle />
-        <div className="icebreaker">
-          <p>Close-up walkaround magic is the <em>perfect icebreaker.</em></p>
-          <p>Whether your guests are old friends catching up or strangers getting to know one another, I’ll give them a moment to share, a reason to laugh together and something to talk about long after the party ends.</p>
-        </div>
-      </section>
-
       <section id="events" className="wrap events" aria-labelledby="events-heading">
         <h2 id="events-heading" className="reveal">Types of <em>events.</em></h2>
         <div className="event-stories reveal">
@@ -107,10 +93,10 @@ export default function Home() {
           </div>
           <div>
             {events.map(([title, text]) => (
-              <div className="event" key={title}>
+              <article className="event" key={title}>
                 <h3>{title}</h3>
                 <p>{text}</p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -118,7 +104,7 @@ export default function Home() {
 
       <Testimonials />
 
-      <section className="wrap preview">
+      <section className="wrap preview" id="gallery-preview">
         <div className="preview-head reveal">
           <h2>In the <em>room.</em></h2>
           <Link href="/gallery" className="text-link">View full gallery ↗</Link>
@@ -126,6 +112,9 @@ export default function Home() {
         <GalleryLightbox compact />
       </section>
 
+      <div className="ornament" aria-hidden="true">
+        <Image src="/portfolio/mark-gold.png" width={32} height={37} alt="" unoptimized />
+      </div>
       <section className="wrap faq reveal" id="faq">
         <h2>Booking <em>questions</em></h2>
         <div>

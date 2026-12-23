@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { gallery, photos, preview, receptionSources, reel } from "../media";
-import { isFilm, useViewer } from "../viewer";
+import { isFilm, posterFor, useViewer } from "../viewer";
 
 const filters = ["All", "Photos", "Videos"] as const;
 
@@ -52,7 +52,7 @@ export function GalleryLightbox({ compact = false }: { compact?: boolean }) {
               <picture>
                 {item === photos.laughter && <source type="image/avif" srcSet={receptionSources} sizes={sizes} />}
                 <Image
-                  src={item.src}
+                  src={posterFor(item)}
                   alt={item.alt}
                   fill
                   style={{ objectPosition: item.focus }}

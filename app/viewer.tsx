@@ -2,8 +2,14 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import reelPoster from "../public/portfolio/reel-ending.png";
 import { reel, type Film, type Photo } from "./media";
 import { record } from "./metrics";
+
+// The static import gives each new reel poster its own image cache key.
+export function posterFor(item: Photo) {
+  return item === reel ? reelPoster.src : item.src;
+}
 
 export function isFilm(item: Photo | Film): item is Film {
   return "file" in item;
@@ -29,7 +35,7 @@ function Player({ film, autoPlay }: { film: Film; autoPlay: boolean }) {
       controls
       autoPlay={autoPlay}
       playsInline
-      poster={film.portraitPoster ?? film.src}
+      poster={film.portraitPoster ?? posterFor(film)}
       preload="none"
       src={`${source}.mp4`}
       onError={() => setFailed(true)}
@@ -144,7 +150,7 @@ export function Showreel() {
             record("Video opened", { film: reel.file });
             setPlaying(true);
           }}>
-          <Image src={reel.src} alt={reel.alt} fill fetchPriority="low"
+          <Image src={posterFor(reel)} alt={reel.alt} fill fetchPriority="low"
             sizes="(min-width: 1500px) 740px, (min-width: 800px) 50vw, 92vw" />
           <span className="film-label">
             <span className="play" aria-hidden="true" />
@@ -163,7 +169,7 @@ export function Watch() {
     <>
       <button className="watch" aria-haspopup="dialog" onClick={(event) => open(event.currentTarget)}>
         <span className="play" aria-hidden="true" />
-        Watch the Reel · 1:12
+        Watch the Reel · 1:30
       </button>
       {viewer}
     </>

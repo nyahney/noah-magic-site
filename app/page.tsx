@@ -41,9 +41,7 @@ const eventTypes = [
 const featuredVideos = [
   {
     caption: "Magic of Noah Sizzle Reel",
-    src: "/portfolio/sizzle-reel.mp4",
-    poster: "/portfolio/reel-ending.png",
-    captions: "/portfolio/sizzle-reel.vtt",
+    embedUrl: "https://www.youtube.com/embed/qsaYrkshqNM",
     aspect: "wide",
   },
   {
@@ -282,7 +280,7 @@ export default function Home() {
           <div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
             {featuredVideos.map((video, index) => (
               <figure
-                key={video.src ?? video.embedUrl}
+                key={video.embedUrl}
                 className={`premium-frame stagger-in ${
                   index === 0 ? "stagger-2" : "stagger-3"
                 } media-card group border border-white/15 bg-[#10100c]/86 p-3 shadow-2xl shadow-black/40 transition hover:border-[#d9c58f]/50 sm:p-4 ${
@@ -298,29 +296,15 @@ export default function Home() {
                       : "aspect-video"
                   }`}
                 >
-                  {video.src ? (
-                    <video
-                      className="h-full w-full"
-                      aria-label={video.caption}
-                      controls
-                      playsInline
-                      preload="none"
-                      poster={video.poster}
-                      src={video.src}
-                    >
-                      <track kind="captions" src={video.captions} srcLang="en" label="English" />
-                    </video>
-                  ) : (
-                    <iframe
-                      className="h-full w-full"
-                      src={video.embedUrl}
-                      title={video.caption}
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allowFullScreen
-                    />
-                  )}
+                  <iframe
+                    className="h-full w-full"
+                    src={video.embedUrl}
+                    title={video.caption}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
                 </div>
                 <figcaption
                   className={`mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#d9c58f] ${

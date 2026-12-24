@@ -36,7 +36,7 @@ export default function Home() {
     description: "Watch New York magician and mentalist Noah Yahney perform close-up magic for guests.",
     thumbnailUrl: origin + reel.src,
     contentUrl: origin + `/portfolio/${reel.file}.mp4`,
-    duration: "PT1M30.48S",
+    duration: "PT1M34.6S",
     uploadDate,
   };
 

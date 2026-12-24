@@ -169,7 +169,7 @@ export function Watch() {
     <>
       <button className="watch" aria-haspopup="dialog" onClick={(event) => open(event.currentTarget)}>
         <span className="play" aria-hidden="true" />
-        Watch the Reel · 1:30
+        Watch the Reel · 1:35
       </button>
       {viewer}
     </>

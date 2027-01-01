@@ -1,18 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <title>Noah Yahney</title>
-  <style>
-    svg { color: #9a621d }
-    .accent { color: #c0883d }
-    @media (prefers-color-scheme: dark) {
-      svg { color: #fff1d8 }
-      .accent { color: #e9c17e }
-    }
-  </style>
-  <g fill="none" stroke="currentColor" stroke-width="2.8">
-    <path d="M10 10Q14 7.5 16 4Q18 7.5 22 10"/>
-    <path d="M12 24C2 27-2 15 8 10L16 24Q20 16 15 10"/>
-    <path class="accent" d="M23.5 10C33 15 30 26 20.5 24M20 11Q21 19 28 20"/>
-  </g>
-  <path fill="currentColor" d="M16 20Q15 28 9 31H23Q17 28 16 20"/>
-  <path class="accent" fill="currentColor" d="M24 0Q24 3 27 3Q24 3 24 6Q24 3 21 3Q24 3 24 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="185 -4 212 212">
+<title>Noah Yahney — NY spade</title>
+<rect x="185" y="-4" width="212" height="212" rx="27" fill="#100f0f"/>
+<g id="ivory-side" fill="#fcf5e7">
+<path id="crown" transform="translate(0 -4)" d="M258.9 65.7 C278.9 53.9 288.8 41.6 294.9 21.7 Q295.95 18.2 297.1 21.7 C303.4 42.1 314.8 56.5 338.6 69.1 L333.95 78.2 C314.1 67.9 304.1 58.4 295.95 44.1 C288.75 56.2 278.7 66.1 264.1 74.8 Z"/>
+<path id="monogram-n" transform="translate(-2 0)" d="M253.25 68.55 L287.3 131.4 C298.6 105.7 298.6 86.3 283.45 67.5 L291.65 60.45 C313.5 88.35 306.5 120.4 288.5 152.15 L249.65 83.2 C213.4 108.1 235.8 160.7 268.5 149 L274.35 158.4 C227.6 176.2 194.8 100.3 253.25 68.55 Z"/>
+<path id="foot" transform="translate(0 3)" d="M296.55 149.8 C302.95 174.4 322.15 193.7 341.4 197.8 Q342.45 198.05 342.45 199.2 L249.1 199.2 Q249.1 198.1 250.3 197.7 C271.35 190.8 286.25 171.75 296.55 149.8 Z"/>
+<path id="star-1" transform="translate(317.15 8.5) scale(7.15 8.5)" d="M0 -1 C.19 -.49 .4 -.22 1 0 C.4 .2 .19 .46 0 1 C-.19 .46 -.4 .2 -1 0 C-.4 -.22 -.19 -.49 0 -1Z"/>
+<path id="star-2" transform="translate(336.4 35.25) scale(5.4 5.8)" d="M0 -1 C.19 -.49 .4 -.22 1 0 C.4 .2 .19 .46 0 1 C-.19 .46 -.4 .2 -1 0 C-.4 -.22 -.19 -.49 0 -1Z"/>
+</g>
+<g id="gold-side" fill="#e1c396">
+<path id="monogram-y" transform="translate(2 0)" d="M344.15 72 C390.1 99.6 371.15 173.05 318.05 159.1 L322.95 149.9 C336.95 152.65 348.6 146.75 354.85 136.05 C331.3 133.4 313.05 111.65 306.95 76.2 L317.75 74.3 C323.8 105.1 338.55 124.1 358.95 125.75 C363.1 107.65 356.85 91.1 339.35 81.1 Z"/>
+<path id="star-3" transform="translate(208.1 116.9) scale(6.8 8.3)" d="M0 -1 C.19 -.49 .4 -.22 1 0 C.4 .2 .19 .46 0 1 C-.19 .46 -.4 .2 -1 0 C-.4 -.22 -.19 -.49 0 -1Z"/>
+<path id="star-4" transform="translate(206.4 150.65) scale(4.55 5.45)" d="M0 -1 C.19 -.49 .4 -.22 1 0 C.4 .2 .19 .46 0 1 C-.19 .46 -.4 .2 -1 0 C-.4 -.22 -.19 -.49 0 -1Z"/>
+<path id="star-5" transform="translate(222.6 156.1) scale(3.2 3.85)" d="M0 -1 C.19 -.49 .4 -.22 1 0 C.4 .2 .19 .46 0 1 C-.19 .46 -.4 .2 -1 0 C-.4 -.22 -.19 -.49 0 -1Z"/>
+</g>
 </svg>
